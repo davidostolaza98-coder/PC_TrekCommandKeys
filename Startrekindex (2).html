@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova Drift Systems</title>
+  <meta name="description" content="A professional sci-fi website concept for a futuristic technology company.">
+  <style>
+    :root {
+      --bg: #597cd3;
+      --bg-deep: #030814;
+      --panel: rgba(9, 20, 38, 0.72);
+      --panel-strong: rgb(35 46 59 / 0.9);
+      --line: rgba(114, 211, 255, 0.18);
+      --text: #edf7ff;
+      --muted: #98abc0;
+      --cyan: #232325;
+      --teal: #a80e0e;
+      --gold: #a80e0e;
+      --shadow: 0 24px 80px rgb(136 56 56 / 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Bahnschrift, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(47, 243, 200, 0.12), transparent 25%),
+        radial-gradient(circle at 85% 15%, rgba(118, 227, 255, 0.18), transparent 20%),
+        linear-gradient(135deg, rgba(2, 9, 20, 0.94), rgba(6, 19, 35, 0.86)),
+        url("images/photo-1493836512294-502baa1986e2.avif") center/cover no-repeat fixed;
+      background-color: var(--bg-deep);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(118, 227, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(118, 227, 255, 0.06) 1px, transparent 1px);
+      background-size: 70px 70px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 95%);
+      pointer-events: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(3, 8, 20, 0.6);
+      border-bottom: 1px solid rgba(118, 227, 255, 0.08);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .brand-mark {
+      width: 42px;
+      aspect-ratio: 1;
+      border-radius: 14px;
+      border: 1px solid rgba(118, 227, 255, 0.28);
+      background:
+        radial-gradient(circle at 30% 30%, rgba(118, 227, 255, 0.9), transparent 35%),
+        linear-gradient(145deg, rgba(118, 227, 255, 0.22), rgba(47, 243, 200, 0.12));
+      box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.08), 0 0 30px rgba(118, 227, 255, 0.18);
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(118, 227, 255, 0.18);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      border-color: rgba(118, 227, 255, 0.45);
+    }
+
+    .button-primary {
+      color: #04101b;
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      box-shadow: 0 12px 30px rgba(47, 243, 200, 0.24);
+    }
+
+    .button-secondary {
+      background: rgba(7, 17, 31, 0.48);
+    }
+
+    .hero {
+      padding: 84px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .panel {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      padding: 56px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(118, 227, 255, 0.08);
+      color: var(--cyan);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: Consolas, "Courier New", monospace;
+      line-height: 1;
+    }
+
+    h1 {
+      margin-top: 22px;
+      font-size: clamp(3.2rem, 9vw, 6.4rem);
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+    }
+
+    .lead {
+      max-width: 42rem;
+      margin: 24px 0 34px;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 38px;
+    }
+
+    .metric {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(118, 227, 255, 0.08);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .hero-card {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 28px;
+      background:
+        linear-gradient(180deg, rgba(7, 17, 31, 0.68), rgba(7, 17, 31, 0.96)),
+        url("images/photo-1493836512294-502baa1986e2.avif") center/cover no-repeat;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 24px 24px auto;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(118, 227, 255, 0.28), transparent 70%);
+      filter: blur(6px);
+    }
+
+    .card-label,
+    .mini-label {
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.75rem;
+    }
+
+    .card-stack {
+      display: grid;
+      gap: 16px;
+      align-content: center;
+    }
+
+    .signal {
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: rgba(6, 15, 28, 0.8);
+      border: 1px solid rgba(118, 227, 255, 0.12);
+    }
+
+    .signal strong {
+      display: block;
+      margin-top: 10px;
+      font-size: 1.5rem;
+      color: var(--text);
+    }
+
+    .signal p,
+    .feature p,
+    .timeline p,
+    .section-copy p,
+    .footer p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    section {
+      padding: 26px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      text-transform: uppercase;
+      letter-spacing: -0.04em;
+    }
+
+    .section-copy {
+      max-width: 38rem;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      padding: 26px;
+    }
+
+    .feature h3 {
+      margin-top: 18px;
+      font-size: 1.3rem;
+      text-transform: uppercase;
+    }
+
+    .feature-icon {
+      width: 52px;
+      aspect-ratio: 1;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      color: var(--bg-deep);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--gold), var(--cyan));
+    }
+
+    .corridor {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .timeline {
+      padding: 28px;
+    }
+
+    .timeline-step {
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(118, 227, 255, 0.1);
+    }
+
+    .timeline-step:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .step-id {
+      color: var(--gold);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    .cta {
+      padding: 34px;
+      display: grid;
+      gap: 18px;
+      align-content: center;
+      background:
+        radial-gradient(circle at top right, rgba(240, 195, 107, 0.14), transparent 30%),
+        linear-gradient(145deg, rgba(8, 19, 36, 0.94), rgba(5, 12, 24, 0.96));
+    }
+
+    .cta h3 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      text-transform: uppercase;
+    }
+
+    .footer {
+      padding: 24px 0 54px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .footer-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      padding-top: 22px;
+      border-top: 1px solid rgba(118, 227, 255, 0.1);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .feature-grid,
+      .corridor {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy,
+      .hero-card,
+      .feature,
+      .timeline,
+      .cta {
+        padding: 24px;
+      }
+
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head,
+      .footer-line,
+      .topbar-inner,
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding-top: 36px;
+      }
+
+      h1 {
+        line-height: 0.94;
+      }
+
+      .shell {
+        width: min(100% - 20px, 1180px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Nova Drift Systems</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#systems">Systems</a>
+        <a href="#operations">Operations</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Star Trek PC Key Step by Step</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #02030a;
+      --bg-alt: #050818;
+      --accent-1: #f3ac1f;
+      --accent-2: #96880b;
+      --accent-3: #ff7b5c;
+      --text: #4482f7;
+      --muted: #9ca3af;
+      --panel: #020617;
+      --border: #830202;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --shadow: 0 18px 40px rgba(7, 66, 175, 0.7);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #02030a 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Header */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(90deg, #520202, hsl(229, 89%, 37%));
+      border-bottom: 2px solid var(--accent-2);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.6rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-pill {
+      width: 70px;
+      height: 26px;
+      border-radius: 0 999px 999px 0;
+      background: var(--accent-1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-pill::after {
+      content: "";
+      position: absolute;
+      inset: 4px 10px 4px 30px;
+      border-radius: 999px;
+      border: 2px solid rgba(199, 14, 14, 0.4);
+      opacity: 0.7;
+    }
+
+    .nav-title {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .nav-title span:first-child {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+    }
+
+    .nav-title span:last-child {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .nav-links a {
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--muted);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--accent-2);
+      color: #5c0808;
+      border-color: var(--accent-2);
+    }
+
+    .nav-status {
+      padding: 0.35rem 0.8rem;
+      border-radius: var(--radius-pill);
+      background: rgba(39, 39, 34, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--muted);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #c2e61f;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
+    }
+
+    /* Layout */
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1.2rem 2.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      gap: 1.75rem;
+    }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Hero */
+
+    .hero {
+      background: radial-gradient(circle at top left, #111827, #020617);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 1.2rem 1.2rem 1rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0 0, rgba(127, 212, 255, 0.18), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(199, 133, 2, 0.18), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(179, 182, 3, 0.5);
+      font-size: 0.75rem;
+      color: var(--muted);
+      width: fit-content;
+    }
+
+    .hero-tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-1);
+      box-shadow: 0 0 12px rgba(247, 200, 107, 0.637);
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 3vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero-title span {
+      color: var(--accent-2);
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 36rem;
+    }
+
+    .hero-subtitle strong {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      border-radius: var(--radius-pill);
+      padding: 0.6rem 1.2rem;
+      font-size: 0.85rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      transition: transform 0.12s ease, box-shadow 0.12s ease,
+        background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
+      color: #a50707;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(127, 212, 255, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px rgba(127, 212, 255, 0.6);
+    }
+
+    .btn-ghost {
+      background: rgba(253, 5, 5, 0.9);
+      border-color: rgba(148, 163, 184, 0.6);
+      color: var(--muted);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent-2);
+      color: #e5e7eb;
+      transform: translateY(-1px);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero-meta span::before {
+      content: "▮";
+      font-size: 0.7rem;
+      color: var(--accent-1);
+    }
+
+    /* Sections */
+
+    .section {
+      margin-top: 1.5rem;
+      background: var(--panel);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 1rem 1rem 0.9rem;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.7);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent-2);
+    }
+
+    .section-subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .step-list {
+      display: grid;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.6rem;
+      align-items: flex-start;
+      padding: 0.55rem 0.7rem;
+      border-radius: var(--radius-md);
+      background: #020617;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top,
+          rgba(127, 212, 255, 0.12),
+          transparent 55%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .step:hover::before {
+      opacity: 1;
+    }
+
+    .step-number {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 2px solid var(--accent-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-2);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .step-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .step-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .step-keys {
+      font-size: 0.8rem;
+      color: var(--accent-2);
+    }
+
+    .step-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .step-path {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+      padding: 0.25rem 0.4rem;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+    }
+
+    /* Right column: quick reference */
+
+    .side-panel {
+      background: radial-gradient(circle at top, #050818, #020617);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: var(--shadow);
+      padding: 1rem 1rem 0.9rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .side-panel::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0 0, rgba(247, 201, 107, 0.18), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(255, 123, 92, 0.18), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .side-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .side-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .side-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent-2);
+    }
+
+    .side-tabs {
+      display: flex;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+    }
+
+    .side-tab {
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--muted);
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .side-tab.active {
+      border-color: var(--accent-2);
+      color: #e5e7eb;
+      background: rgba(15, 23, 42, 0.98);
+    }
+
+    .side-body {
+      margin-top: 0.4rem;
+    }
+
+    .side-block {
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(2, 6, 23, 0.95);
+      padding: 0.8rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.8rem;
+    }
+
+    .side-block-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .control-list {
+      list-style: none;
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .control-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.25rem 0.4rem;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+    }
+
+    .control-list span:first-child {
+      color: #e5e7eb;
+    }
+
+    .control-list span:last-child {
+      color: var(--accent-2);
+    }
+
+    .side-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    .side-footer {
+      margin-top: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .side-footer span::before {
+      content: "▣";
+      font-size: 0.6rem;
+      color: var(--accent-1);
+      margin-right: 0.25rem;
+    }
+
+    /* Footer */
+
+    footer {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.8rem 1.2rem 1.4rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    @media (max-width: 700px) {
+      footer {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="nav">
+      <div class="nav-left">
+        <div class="nav-pill"></div>
+        <div class="nav-title">
+          <span>Starfleet PC Training</span>
+          <span>Star Trek Key Coding Guide</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#movement">Movement</a>
+        <a href="#combat">Combat</a>
+        <a href="#ship">Starship</a>
+        <a href="#setup">Setup</a>
+      </nav>
+      <div class="nav-status">
+        <span class="status-dot"></span>
+        <span>Platform: PC Keyboard & Mouse</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Left column -->
+    <section>
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="hero-tag">
+            <span class="hero-tag-dot"></span>
+            <span>Step‑by‑step key walkthrough</span>
+          </div>
+          <h1 class="hero-title">
+            Star Trek <span>PC Key Coding</span> Website
+          </h1>
+          <p class="hero-subtitle">
+            Use this page as a <strong>step‑by‑step keyboard guide</strong> for Star Trek–style
+            games on PC. Start at movement, then learn combat, ship controls, and finally tweak
+            your own key layout.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="scrollToSection('movement')">
+              Start at Step 1 →
+            </button>
+            <button class="btn-ghost" onclick="scrollToSection('setup')">
+              Jump to key setup
+            </button>
+          </div>
+          <div class="hero-meta">
+            <span>Designed for keyboard + mouse</span>
+            <span>Good for bridge sims & action games</span>
+            <span>Print or share with your crew</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Movement -->
+      <section id="movement" class="section">
+        <div class="section-header">
+          <h2 class="section-title">Step 1 · Basic movement</h2>
+          <p class="section-subtitle">Learn how to move your officer or camera.</p>
+        </div>
+        <div class="step-list">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <div class="step-title">Walk and strafe</div>
+              <div class="step-keys">Keys: W / A / S / D</div>
+              <div class="step-desc">
+                Use <strong>W</strong> to move forward, <strong>S</strong> to move back,
+                <strong>A</strong> and <strong>D</strong> to strafe left and right. Keep one finger
+                on each key so movement becomes automatic.
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <div class="step-title">Look around</div>
+              <div class="step-keys">Mouse: move left / right / up / down</div>
+              <div class="step-desc">
+                Gently move the mouse to turn your view. Practice walking forward with W while
+                steering with the mouse—this is how you “walk the corridors” of your starship.
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <div class="step-title">Sprint and crouch</div>
+              <div class="step-keys">Keys: Shift (sprint), Ctrl (crouch)</div>
+              <div class="step-desc">
+                Hold <strong>Shift</strong> while moving to sprint, and tap <strong>Ctrl</strong> to
+                crouch behind cover. These keys are close to W‑A‑S‑D so your hand doesn’t need to
+                move far.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Combat -->
+      <section id="combat" class="section">
+        <div class="section-header">
+          <h2 class="section-title">Step 2 · Ground combat & tools</h2>
+          <p class="section-subtitle">Phasers, tricorders, and abilities.</p>
+        </div>
+        <div class="step-list">
+          <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <div class="step-title">Aim and fire</div>
+              <div class="step-keys">Mouse: Left click (fire), Right click (alt fire)</div>
+              <div class="step-desc">
+                Point the mouse at your target, then click <strong>Left</strong> to fire your
+                phaser. Use <strong>Right</strong> click for alternate fire or a secondary tool,
+                depending on the game.
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <div class="step-title">Use tricorder / interact</div>
+              <div class="step-keys">Key: E (interact / scan)</div>
+              <div class="step-desc">
+                Walk up to consoles, doors, or anomalies and press <strong>E</strong> to interact
+                or scan. Think of E as your “action” key for Starfleet technology.
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">6</div>
+            <div class="step-content">
+              <div class="step-title">Switch abilities</div>
+              <div class="step-keys">Keys: 1 / 2 / 3 / 4</div>
+              <div class="step-desc">
+                Use the number keys to select abilities—grenades, heals, buffs, or special
+                tricorder modes. Practice pressing them without looking down at your keyboard.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Starship -->
+      <section id="ship" class="section">
+        <div class="section-header">
+          <h2 class="section-title">Step 3 · Starship helm & tactical</h2>
+          <p class="section-subtitle">Example layout for ship‑to‑ship combat.</p>
+        </div>
+        <div class="step-list">
+          <div class="step">
+            <div class="step-number">7</div>
+            <div class="step-content">
+              <div class="step-title">Impulse and turning</div>
+              <div class="step-keys">Keys: W / S (speed), A / D (turn)</div>
+              <div class="step-desc">
+                Use <strong>W</strong> and <strong>S</strong> to raise or lower impulse power, and
+                <strong>A</strong> / <strong>D</strong> to turn the ship. Keep movements smooth so
+                your crew can track targets.
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">8</div>
+            <div class="step-content">
+              <div class="step-title">Shields and weapons</div>
+              <div class="step-keys">Keys: R (shields), F (weapons), Space (fire)</div>
+              <div class="step-desc">
+                Tap <strong>R</strong> to raise or reinforce shields, <strong>F</strong> to divert
+                power to weapons, and hit <strong>Space</strong> to fire phasers or torpedoes when
+                your target is in arc.
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">9</div>
+            <div class="step-content">
+              <div class="step-title">Warp and map</div>
+              <div class="step-keys">Keys: M (map), J (warp)</div>
+              <div class="step-desc">
+                Press <strong>M</strong> to open the sector map and choose a destination. When
+                aligned, press <strong>J</strong> to engage warp—your classic “punch it” key.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Setup -->
+      <section id="setup" class="section">
+        <div class="section-header">
+          <h2 class="section-title">Step 4 · Customize your key coding</h2>
+          <p class="section-subtitle">Turn this template into your own layout.</p>
+        </div>
+        <div class="step-list">
+          <div class="step">
+            <div class="step-number">10</div>
+            <div class="step-content">
+              <div class="step-title">Open keybind settings</div>
+              <div class="step-keys">Menu path (example)</div>
+              <div class="step-desc">
+                In most PC games, you can change keys from the Options or Settings menu. Look for
+                “Controls” or “Keybindings”.
+              </div>
+              <div class="step-path">
+                Example path: <strong>Settings → Controls → Keyboard / Mouse → Keybindings</strong>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">11</div>
+            <div class="step-content">
+              <div class="step-title">Match this guide to your game</div>
+              <div class="step-keys">Tip: one role at a time</div>
+              <div class="step-desc">
+                Start with movement keys, then combat, then ship controls. Change only a few keys
+                at once so your hands can learn the new layout.
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">12</div>
+            <div class="step-content">
+              <div class="step-title">Print or screenshot your layout</div>
+              <div class="step-keys">Use this page as a reference</div>
+              <div class="step-desc">
+                Once you’re happy, take a screenshot of your keybind screen or write them down.
+                Keep it nearby until the controls feel natural.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Right column: quick reference -->
+    <aside class="side-panel">
+      <div class="side-inner">
+        <div class="side-header">
+          <h2 class="side-title">Quick key reference</h2>
+          <div class="side-tabs">
+            <button class="side-tab active" data-view="ground">Ground</button>
+            <button class="side-tab" data-view="ship">Ship</button>
+            <button class="side-tab" data-view="meta">Meta</button>
+          </div>
+        </div>
+
+        <div class="side-body">
+          <div id="view-ground" class="side-block">
+            <div class="side-block-title">Ground officer keys (example)</div>
+            <ul class="control-list">
+              <li><span>W / A / S / D</span><span>Move</span></li>
+              <li><span>Mouse</span><span>Look / aim</span></li>
+              <li><span>Left click</span><span>Primary fire</span></li>
+              <li><span>Right click</span><span>Alt fire / tool</span></li>
+              <li><span>E</span><span>Interact / scan</span></li>
+              <li><span>Shift</span><span>Sprint</span></li>
+              <li><span>Ctrl</span><span>Crouch / cover</span></li>
+            </ul>
+            <p class="side-note">
+              Replace these with the exact keys from your Star Trek game, then share the page with
+              your crew.
+            </p>
+          </div>
+
+          <div id="view-ship" class="side-block" style="display:none;">
+            <div class="side-block-title">Starship helm keys (example)</div>
+            <ul class="control-list">
+              <li><span>W / S</span><span>Impulse up / down</span></li>
+              <li><span>A / D</span><span>Turn left / right</span></li>
+              <li><span>R</span><span>Shields</span></li>
+              <li><span>F</span><span>Weapons power</span></li>
+              <li><span>Space</span><span>Fire weapons</span></li>
+              <li><span>M</span><span>Sector map</span></li>
+              <li><span>J</span><span>Warp jump</span></li>
+            </ul>
+            <p class="side-note">
+              Many games let you bind these to a gamepad too—this layout is a starting point for
+              keyboard pilots.
+            </p>
+          </div>
+
+          <div id="view-meta" class="side-block" style="display:none;">
+            <div class="side-block-title">Meta keys & helpers</div>
+            <ul class="control-list">
+              <li><span>Esc</span><span>Pause / menu</span></li>
+              <li><span>F1–F4</span><span>Help / quick menus</span></li>
+              <li><span>Print Screen</span><span>Screenshot layout</span></li>
+              <li><span>Alt + Enter</span><span>Toggle fullscreen</span></li>
+            </ul>
+            <p class="side-note">
+              Use screenshots of your keybinds as a “cheat sheet” while you learn. Over time, you
+              won’t need them.
+            </p>
+          </div>
+        </div>
+
+        <div class="side-footer">
+          <span>Customize every key here to match your specific Star Trek game.</span>
+          <span>Then bookmark this page as your personal Starfleet PC manual.</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <div>© <span id="year"></span> Star Trek PC Key Guide · Fan‑made layout template.</div>
+    <div>Star Trek and related marks are trademarks of their respective owners. This page is for educational and fan use
+      only.</div>
+  </footer>
+
+  <script>
+    // Smooth scroll
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      window.scrollTo({
+        top: el.getBoundingClientRect().top + window.scrollY - 80,
+        behavior: "smooth",
+      });
+    }
+
+    // Side tabs
+    const sideTabs = document.querySelectorAll(".side-tab");
+    const sideViews = {
+      ground: document.getElementById("view-ground"),
+      ship: document.getElementById("view-ship"),
+      meta: document.getElementById("view-meta"),
+    };
+
+    sideTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const view = tab.getAttribute("data-view");
+        sideTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        Object.keys(sideViews).forEach((key) => {
+          sideViews[key].style.display = key === view ? "block" : "none";
+        });
+      });
+    });
+
+    // Year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>
